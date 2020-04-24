@@ -1,10 +1,10 @@
 # VMWARE LEARNINGS
-## Logging into VC
+### Logging into VC
 ```
 ssh root@<VC-IP> '/usr/lib/vmware-wcp/decryptK8Pwd.py'
 password: vmware
 ```
-## For deleting the pod immediately:
+### For deleting the pod immediately:
 ```
 kubectl delete pod <PODNAME> --grace-period=0 --force --namespace <NAMESPACE>
 ```
