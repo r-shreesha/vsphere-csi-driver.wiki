@@ -1,4 +1,4 @@
-# VMWARE LEARNINGS
+# Learnings at VMware
 ### Logging into VC
 ```
 ssh root@<VC-IP> '/usr/lib/vmware-wcp/decryptK8Pwd.py'
