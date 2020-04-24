@@ -161,8 +161,6 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
 
 
-What is cluster MO ID?
-
 
 # Building External Provisioner:
 
