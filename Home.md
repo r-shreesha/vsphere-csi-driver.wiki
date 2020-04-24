@@ -1,27 +1,27 @@
-##### VMWARE LEARNINGS
-####Logging into VC
+# VMWARE LEARNINGS
+## Logging into VC
 ```
 ssh root@<VC-IP> '/usr/lib/vmware-wcp/decryptK8Pwd.py'
 password: vmware
 ```
-####For deleting the pod immediately:
+## For deleting the pod immediately:
 ```
 kubectl delete pod <PODNAME> --grace-period=0 --force --namespace <NAMESPACE>
 ```
 -------------------------------------------------------------------------------
-####Tainting:
+### Tainting:
 ```
 k taint nodes k8s-node-0627 my-taint=test:NoSchedule
 k taint nodes k8s-node-0627 my-taint=test:NoExecute
 ```
 
-####Removing Taints:
+### Removing Taints:
 ```
 k taint nodes k8s-node-0627 my-taint:NoSchedule-
 k taint nodes k8s-node-0627 my-taint:NoExecute-
 ```
 -------------------------------------------------------------------------------
-####Building File-share Testbed
+## Building File-share Testbed
 ```
 -bash-4.1$ ./deploy-cns-fs.sh  --vcvaBuild ob-15799290 --esxBuild ob-15799291
 
@@ -52,7 +52,7 @@ To extend lease:
 ```
 -------------------------------------------------------------------------------
 
-####For logging into the container of controller pod in WCP cluster:
+## For logging into the container of controller pod in WCP cluster:
 ```
 This will be running in one of the master node. Try in all of them using the external IP from VC UI:
 Password is same for all - The one you receive from decryptK8Pwd.py
@@ -60,7 +60,7 @@ Password is same for all - The one you receive from decryptK8Pwd.py
 docker ps | grep k8s_vsphere-csi-controller_vsphere-csi
 And then docker exec -it <container-id> /bin/bash
 ```
-####Building Spherelet:
+# Building Spherelet:
 ```
 git checkout -b topic/rshreesha/add-nodeName-in-CSINodeTopology
 //make the changes
@@ -114,7 +114,7 @@ Posting sandbox build to queue (this may take some time) ...
 Build 34477451 queued (spherelet/topic/rshreesha/add-nodeName-in-CSINodeTopology): https://buildweb.eng.vmware.com/sb/34477451/
 ```
 
-####Deploying Spherelet manually:
+## Deploying Spherelet manually:
 ```
 1. on esx host: cp /etc/vmware/spherelet/* /vmfs/volume/datastore1/<somewhere>; 
 2. on dev machine make deploy HOST=$esxip ; 
@@ -122,7 +122,7 @@ Build 34477451 queued (spherelet/topic/rshreesha/add-nodeName-in-CSINodeTopology
 4. /etc/init.d/spherelet restart
 ```
 
-#### Raising review requests to reviewBoard in DBC
+## Raising review requests to reviewBoard in DBC
 Create a config file as shown below:
 ```
 $ cat ~/.reviewboardrc
@@ -146,17 +146,17 @@ Fix:
 export PATH=/build/toolchain/lin64/python-3.5.2-openssl1.0.2/bin:${PATH}
 export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
-####Unit Test Execution for Spherelert:
-## Compile
+## Unit Test Execution for Spherelert:
+#### Compile
 (use either `1` or `2` of the following)
 1. `make tests`  to compile all tests 
 2. `make /<absolute spherelet repopath>/build/publish/test.pkg.csi.node` to compile a specific test
 
-##Transferring the test binary to ESX host: (use one of the following methods)
+#### Transferring the test binary to ESX host: (use one of the following methods)
  - mount your directory on the ESX host
  - copy it over into a datastore(/vmfs/volumes/(local/nfs))
 
-## Running the test
+#### Running the test
 `./build/publish/test.pkg.csi.node -test.v` on the ESX host where the binary was copied. 
 
 
@@ -164,7 +164,7 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 What is cluster MO ID?
 
 
-####Building External Provisioner:
+# Building External Provisioner:
 
 ```
 # rshreesha @ rshreesha-a01 in ~/go/src/hatchway/mirrors_github_kubernetes-csi_external-provisioner# [12:36:17]
