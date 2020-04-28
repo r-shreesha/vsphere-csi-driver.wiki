@@ -210,3 +210,10 @@ The push refers to repository [docker.io/shreesha21/prov]
 
 # 
 ```
+
+## Reverting multiple contiguous git commits into a single commit
+The following example shows to undo top 4 commits in the local repository:
+```
+git revert --no-commit HEAD~4..HEAD
+```
+For Reverting random commits, refer https://www.youtube.com/watch?v=uVj9ut7mJgs
