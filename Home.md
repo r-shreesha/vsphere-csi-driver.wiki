@@ -217,3 +217,155 @@ The following example shows to undo top 4 commits in the local repository:
 git revert --no-commit HEAD~4..HEAD
 ```
 For Reverting random commits, refer https://www.youtube.com/watch?v=uVj9ut7mJgs
+
+## Building App Platform Operator
+```
+$ git clone git@gitlab.eng.vmware.com:core-build/wcp-appplatform-operator.git
+Cloning into 'wcp-appplatform-operator'...
+remote: Enumerating objects: 2357, done.
+remote: Counting objects: 100% (2357/2357), done.
+remote: Compressing objects: 100% (857/857), done.
+remote: Total 2357 (delta 1458), reused 2285 (delta 1421)
+Receiving objects: 100% (2357/2357), 502.79 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (1458/1458), done.
+Checking connectivity... done.
+
+$ cd wcp-appplatform-operator
+
+$ ls
+Dockerfile     Gopkg.lock     Gopkg.toml     Makefile       PROJECT        README.md      build-yamls.sh cmd            config         docs           hack           pkg            pyoperator     support
+
+$ echo $GOPATH
+/Users/rshreesha/go
+
+$ dep ensure -v
+Warning: the following project(s) have [[constraint]] stanzas in Gopkg.toml:
+
+  ✗  k8s.io/kubernetes
+  ✗  k8s.io/metrics
+
+However, these projects are not direct dependencies of the current project:
+they are not imported in any .go files, nor are they in the 'required' list in
+Gopkg.toml. Dep only applies [[constraint]] rules to direct dependencies, so
+these rules will have no effect.
+
+Either import/require packages from these projects so that they become direct
+dependencies, or convert each [[constraint]] to an [[override]] to enforce rules
+on these projects, if they happen to be transitive dependencies.
+
+(1/72) Wrote github.com/mitchellh/reflectwalk@v1.0.1
+(2/72) Wrote github.com/huandu/xstrings@v1.3.0
+(3/72) Wrote golang.org/x/tools@master
+(4/72) Wrote github.com/prometheus/procfs@master
+(5/72) Wrote github.com/prometheus/client_model@master
+(6/72) Wrote github.com/spf13/cobra@v0.0.3
+(7/72) Wrote github.com/google/go-cmp@v0.3.1
+(8/72) Wrote github.com/modern-go/concurrent@1.0.3
+(9/72) Wrote github.com/pkg/errors@v0.8.1
+(10/72) Wrote github.com/prometheus/client_golang@v0.9.2
+(11/72) Wrote github.com/emicklei/go-restful@v2.9.3
+(12/72) Wrote github.com/prometheus/common@v0.3.0
+(13/72) Wrote sigs.k8s.io/yaml@v1.1.0
+(14/72) Wrote github.com/golang/protobuf@v1.3.1
+(15/72) Wrote github.com/modern-go/reflect2@1.0.1
+(16/72) Wrote github.com/onsi/ginkgo@v1.8.0
+(17/72) Wrote github.com/Masterminds/semver@v3.0.3
+(18/72) Wrote github.com/imdario/mergo@v0.3.7
+(19/72) Wrote github.com/Masterminds/goutils@v1.1.0
+(20/72) Wrote cloud.google.com/go@v0.37.4
+(21/72) Wrote github.com/inconshreveable/mousetrap@v1.0
+(22/72) Wrote github.com/mattn/go-colorable@v0.0.9
+(23/72) Wrote github.com/json-iterator/go@v1.1.6
+(24/72) Wrote github.com/Masterminds/sprig@v2.22.0
+(25/72) Wrote github.com/onsi/gomega@v1.5.0
+(26/72) Wrote github.com/davecgh/go-spew@v1.1.1
+(27/72) Wrote github.com/beorn7/perks@master
+(28/72) Wrote golang.org/x/oauth2@master
+(29/72) Wrote golang.org/x/sys@master
+(30/72) Wrote golang.org/x/net@master
+(31/72) Wrote golang.org/x/text@v0.3.0
+(32/72) Wrote github.com/hpcloud/tail@v1.0.0
+(33/72) Wrote github.com/hashicorp/golang-lru@v0.5.1
+(34/72) Wrote github.com/googleapis/gnostic@v0.2.0
+(35/72) Wrote k8s.io/kube-openapi@master
+(36/72) Wrote k8s.io/klog@v0.2.0
+(37/72) Wrote k8s.io/utils@master
+(38/72) Wrote gopkg.in/inf.v0@v0.9.1
+(39/72) Wrote golang.org/x/time@master
+(40/72) Wrote gomodules.xyz/jsonpatch@v2.0.1
+(41/72) Wrote k8s.io/apiextensions-apiserver (from git@gitlab.eng.vmware.com:core-build/mirrors_github_apiextensions-apiserver.git)@2eb9534bc0ea40a8072fd0a7492d91d6989c726c
+(42/72) Wrote github.com/fatih/color@v1.7.0
+(43/72) Wrote sigs.k8s.io/controller-runtime@v0.4.0
+(44/72) Wrote google.golang.org/appengine@v1.5.0
+(45/72) Wrote github.com/google/gofuzz@v1.0.0
+(46/72) Wrote k8s.io/apimachinery (from git@gitlab.eng.vmware.com:core-build/mirrors_github_kubernetes_apimachinery.git)@731dcecc205498f52a21b12e311af095efb4b188
+(47/72) Wrote k8s.io/client-go (from git@gitlab.eng.vmware.com:core-build/mirrors_github_kubernetes_client-go.git)@9927afa2880713c4332723b7f0865adee5e63a7b
+(48/72) Wrote github.com/go-logr/zapr@v0.1.1
+(49/72) Wrote gopkg.in/fsnotify.v1 (from https://github.com/fsnotify/fsnotify.git)@v1.4.7
+(50/72) Wrote github.com/spf13/pflag@v1.0.3
+(51/72) Wrote go.uber.org/atomic@v1.3.2
+(52/72) Wrote golang.org/x/crypto@master
+(53/72) Wrote github.com/gobuffalo/flect@v0.1.7
+(54/72) Wrote gopkg.in/yaml.v2@v2.2.2
+(55/72) Wrote github.com/gogo/protobuf@v1.2.1
+(56/72) Wrote github.com/golang/groupcache@master
+(57/72) Wrote go.uber.org/multierr@v1.1.0
+(58/72) Wrote k8s.io/gengo@master
+(59/72) Wrote sigs.k8s.io/testing_frameworks@v0.1.1
+(60/72) Wrote github.com/mattn/go-isatty@v0.0.11
+(61/72) Wrote gopkg.in/yaml.v3@v3
+(62/72) Wrote gopkg.in/tomb.v1@v1
+(63/72) Wrote k8s.io/code-generator@kubernetes-1.17.4
+(64/72) Wrote go.uber.org/zap@v1.9.1
+(65/72) Wrote sigs.k8s.io/controller-tools@v0.2.8
+(66/72) Wrote github.com/go-logr/logr@v0.1.0
+(67/72) Wrote github.com/mitchellh/copystructure@v1.0.0
+(68/72) Wrote github.com/evanphx/json-patch@v4.5.0
+(69/72) Wrote github.com/google/uuid@v1.1.1
+(70/72) Wrote github.com/matttproud/golang_protobuf_extensions@v1.0.1
+(71/72) Wrote golang.org/x/xerrors@master
+(72/72) Wrote k8s.io/api (from git@gitlab.eng.vmware.com:core-build/mirrors_github_kubernetes_api.git)@d3c87f2f52e31c74a4ccb065b706b688f4e6341d
+
+// Go to build-web, search for `wcp-agent` in Products and search. Pick the first successful `Release` build and in the Components tab, 
+// copy the link to authproxy.tar.gz
+
+$ wget http://build-squid.eng.vmware.com/build/mts/release/bora-16163398/publish/VMware-wcp-authproxy-0.0.1-16163398.tar.gz
+--2020-05-06 11:23:27--  http://build-squid.eng.vmware.com/build/mts/release/bora-16163398/publish/VMware-wcp-authproxy-0.0.1-16163398.tar.gz
+Resolving build-squid.eng.vmware.com (build-squid.eng.vmware.com)... 10.182.21.132, 10.182.21.135, 10.182.24.3, ...
+Connecting to build-squid.eng.vmware.com (build-squid.eng.vmware.com)|10.182.21.132|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1406218 (1.3M) [text/plain]
+Saving to: ‘VMware-wcp-authproxy-0.0.1-16163398.tar.gz’
+
+VMware-wcp-authproxy-0.0.1-16163398.tar.gz                      100%[======================================================================================================================================================>]   1.34M  3.65MB/s    in 0.4s
+
+2020-05-06 11:23:27 (3.65 MB/s) - ‘VMware-wcp-authproxy-0.0.1-16163398.tar.gz’ saved [1406218/1406218]
+
+$ ls
+Dockerfile                                 PROJECT                                    cmd                                        pkg
+Gopkg.lock                                 README.md                                  config                                     pyoperator
+Gopkg.toml                                 VMware-wcp-authproxy-0.0.1-16163398.tar.gz docs                                       support
+Makefile                                   build-yamls.sh                             hack                                       vendor
+
+
+$ mkdir tmp
+
+$ mv VMware-wcp-authproxy-0.0.1-16163398.tar.gz tmp
+
+$ cd tmp
+
+$ tar -zxvf VMware-wcp-authproxy-0.0.1-16163398.tar.gz
+
+# rshreesha @ rshreesha-a01 in ~/go/src/gitlab.eng.vmware.com/core-build/wcp-appplatform-operator/tmp# [11:24:36]
+$ cd ..
+
+$ cp -r tmp/authproxy/pyVim tmp/authproxy/pyVmomi tmp/authproxy/lib tmp/authproxy/vapi pyoperator
+
+$ make manager
+go generate ./pkg/... ./cmd/...
+go fmt ./pkg/... ./cmd/...
+CGO_ENABLED=0 go vet ./pkg/... ./cmd/...
+go build -o bin/manager gitlab.eng.vmware.com/core-build/wcp-appplatform-operator/cmd/manager
+
+$ time make generate manager docker-build IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/appplatform-operator:shreesha21-may-6
+```
