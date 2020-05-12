@@ -370,7 +370,7 @@ go build -o bin/manager gitlab.eng.vmware.com/core-build/wcp-appplatform-operato
 $ time make generate manager docker-build IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/appplatform-operator:shreesha21-may-6
 ```
 
-Building VC:
+### Building VC:
 ```
 gobuild sandbox queue vcenter-all --accept-defaults --buildtype release --branch vc-7.0.0.10100-psp --changeset=7998451 --component-builds=cayman_stateless_photon=sb-35849406
 ```
