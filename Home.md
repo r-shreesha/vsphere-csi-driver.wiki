@@ -165,17 +165,17 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 # Building External Provisioner:
 
 ```
-# rshreesha @ rshreesha-a01 in ~/go/src/hatchway/mirrors_github_kubernetes-csi_external-provisioner# [12:36:17]
+
 $ docker run -v `pwd`:/go/src/github.com/kubernetes-csi/external-provisioner -w /go/src/github.com/kubernetes-csi/external-provisioner -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64 golang:1.11 sh -c 'go build -ldflags '\''-X main.version=v1.0.1_vmware.1-2-g84a1f31 -extldflags "-static" -w -s'\'' -o bin/csi-provisioner ./cmd/csi-provisioner'
 
-# rshreesha @ rshreesha-a01 in ~/go/src/hatchway/mirrors_github_kubernetes-csi_external-provisioner# [12:39:42]
+
 $ ls -lart bin
 total 64640
 drwxr-xr-x  29 rshreesha  staff       928 Mar 25 12:20 ..
 drwxr-xr-x   3 rshreesha  staff        96 Mar 25 12:37 .
 -rwxr-xr-x   1 rshreesha  staff  33094112 Mar 25 12:37 csi-provisioner
 
-# rshreesha @ rshreesha-a01 in ~/go/src/hatchway/mirrors_github_kubernetes-csi_external-provisioner# [12:41:23] C:1
+
 $ docker build -t shreesha21/prov:1d14ceb .
 Sending build context to Docker daemon  157.1MB
 Step 1/5 : FROM gcr.io/distroless/static:latest
@@ -201,14 +201,13 @@ Removing intermediate container c8843d90f98f
 Successfully built 3992a8a5a043
 Successfully tagged shreesha21/prov:1d14ceb
 
-# rshreesha @ rshreesha-a01 in ~/go/src/hatchway/mirrors_github_kubernetes-csi_external-provisioner# [12:41:34]
+
 $ docker push shreesha21/prov:1d14ceb
 The push refers to repository [docker.io/shreesha21/prov]
 3951290a3218: Pushed
 0d1435bd79e4: Pushed
 1d14ceb: digest: sha256:0fff39edc05ee836505253b4793a02eee1d4630395cd33cd8a808ce85806c6cf size: 738
 
-# 
 ```
 
 ## Reverting multiple contiguous git commits into a single commit
