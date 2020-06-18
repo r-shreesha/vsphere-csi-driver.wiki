@@ -373,3 +373,10 @@ $ time make generate manager docker-build IMG=sabu-persistence-service-docker-lo
 ```
 gobuild sandbox queue vcenter-all --accept-defaults --buildtype release --branch vc-7.0.0.10100-psp --changeset=7998451 --component-builds=cayman_stateless_photon=sb-35849406
 ```
+
+### Logging into Guest Cluster
+```
+kubectl get secret -A | grep gc-e2e | grep kubeconfig
+kubectl -n test-gc-e2e-demo-ns get secret test-cluster-e2e-script-kubeconfig -o jsonpath='{.data.value}' | base64 -d > tkgc
+export KUBECONFIG=./tkgc
+```
