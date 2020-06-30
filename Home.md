@@ -380,3 +380,54 @@ kubectl get secret -A | grep gc-e2e | grep kubeconfig
 kubectl -n test-gc-e2e-demo-ns get secret test-cluster-e2e-script-kubeconfig -o jsonpath='{.data.value}' | base64 -d > tkgc
 export KUBECONFIG=./tkgc
 ```
+
+### Enabling Sample Operator:
+
+```
+$ kubectl -n vmware-system-appplatform-operator-system get configmaps -oyaml
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    AddSampleService: "true"
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2020-06-10T23:02:39Z"
+    name: psp-config
+    namespace: vmware-system-appplatform-operator-system
+    resourceVersion: "113488"
+    selfLink: /api/v1/namespaces/vmware-system-appplatform-operator-system/configmaps/psp-config
+    uid: ba59eba1-19cb-44db-bb38-7b5f9a7e21ba
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""
+```
+
+Label this configmap as:
+`$ kubectl -n vmware-system-appplatform-operator-system label configmap/psp-config appplatform.vmware.com/config=runtime-config`
+
+Final configmap looks like:
+
+```
+$ kubectl -n vmware-system-appplatform-operator-system get configmaps -oyaml
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    AddSampleService: "true"
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2020-06-10T23:02:39Z"
+    labels:
+      appplatform.vmware.com/config: runtime-config
+    name: psp-config
+    namespace: vmware-system-appplatform-operator-system
+    resourceVersion: "113488"
+    selfLink: /api/v1/namespaces/vmware-system-appplatform-operator-system/configmaps/psp-config
+    uid: ba59eba1-19cb-44db-bb38-7b5f9a7e21ba
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""
+```
