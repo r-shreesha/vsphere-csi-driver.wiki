@@ -405,6 +405,7 @@ metadata:
 ```
 
 Label this configmap as:
+
 `$ kubectl -n vmware-system-appplatform-operator-system label configmap/psp-config appplatform.vmware.com/config=runtime-config`
 
 Final configmap looks like:
