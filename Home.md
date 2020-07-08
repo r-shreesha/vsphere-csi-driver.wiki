@@ -432,3 +432,17 @@ metadata:
   resourceVersion: ""
   selfLink: ""
 ```
+
+## Building Sample Operator:
+
+### Pre Requisites: 
+* Ensure `vendor` directory should be present before running `make generate manager` command below
+* kubebuilder (with kube-apiserver)
+* kubectl version should include both client and server details without any error
+
+### Steps:
+1. Fork the repo [Sample Code Repo](https://gitlab.eng.vmware.com/cdickmann/wcp-sample-persistentservice) and clone the forked repo in `$HOME/go/src/gitlab.eng.vmware.com`
+2. Set `GOPATH = $HOME/go/src/gitlab.eng.vmware.com/wcp-sample-persistentservice`
+3. cd `$HOME/go/src/gitlab.eng.vmware.com/wcp-sample-persistentservice/src/wcp-sample-persistentservice`
+4. `make generate manager`
+5. `make docker-build docker-push IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/rshreesha-sample-operator:<label>`
