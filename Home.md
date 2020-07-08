@@ -1,15 +1,27 @@
 # Learnings at VMware
-### Logging into VC
+
+- [VC Login](#vc_login)
+- [Pod Deletion](#pod_delete)
+- [Reverting Git Commits](#reverting_git_commits)
+- [Taints](#taints)
+- [Building File Share Testbed](#building_file_share_testbed)
+- [Building Spherelet](#building_spherelet)
+- [Building External Provisioner](#building_external_provisioner)
+- [Building App Platform Operator](#building_app_platform_operator)
+- [Enabling Sample Operator](#enabling_sample_operator)
+- [Building Sample Operator](#building_sample_operator)
+
+### Logging into VC<a id="vc_login"></a>
 ```
 ssh root@<VC-IP> '/usr/lib/vmware-wcp/decryptK8Pwd.py'
 password: vmware
 ```
-### For deleting the pod immediately:
+### For deleting the pod immediately <a id="pod_delete"></a>
 ```
 kubectl delete pod <PODNAME> --grace-period=0 --force --namespace <NAMESPACE>
 ```
 -------------------------------------------------------------------------------
-### Tainting:
+### Tainting <a id="taints"></a>
 ```
 k taint nodes k8s-node-0627 my-taint=test:NoSchedule
 k taint nodes k8s-node-0627 my-taint=test:NoExecute
@@ -21,7 +33,7 @@ k taint nodes k8s-node-0627 my-taint:NoSchedule-
 k taint nodes k8s-node-0627 my-taint:NoExecute-
 ```
 -------------------------------------------------------------------------------
-## Building File-share Testbed
+## Building File-share Testbed <a id="building_file_share_testbed"></a>
 ```
 -bash-4.1$ ./deploy-cns-fs.sh  --vcvaBuild ob-15799290 --esxBuild ob-15799291
 
@@ -60,7 +72,7 @@ Password is same for all - The one you receive from decryptK8Pwd.py
 docker ps | grep k8s_vsphere-csi-controller_vsphere-csi
 And then docker exec -it <container-id> /bin/bash
 ```
-# Building Spherelet:
+# Building Spherelet:<a id="building_spherelet"></a>
 ```
 git checkout -b topic/rshreesha/add-nodeName-in-CSINodeTopology
 //make the changes
@@ -146,7 +158,7 @@ Fix:
 export PATH=/build/toolchain/lin64/python-3.5.2-openssl1.0.2/bin:${PATH}
 export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
-## Unit Test Execution for Spherelert:
+## Unit Test Execution for Spherelet:
 #### Compile
 (use either `1` or `2` of the following)
 1. `make tests`  to compile all tests 
@@ -162,7 +174,7 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
 
 
-# Building External Provisioner:
+# Building External Provisioner:<a id="building_external_provisioner"></a>
 
 ```
 
@@ -210,14 +222,14 @@ The push refers to repository [docker.io/shreesha21/prov]
 
 ```
 
-## Reverting multiple contiguous git commits into a single commit
+## Reverting multiple contiguous git commits into a single commit <a id="reverting_git_commits"></a>
 The following example shows to undo top 4 commits in the local repository:
 ```
 git revert --no-commit HEAD~4..HEAD
 ```
 For Reverting random commits, refer https://www.youtube.com/watch?v=uVj9ut7mJgs
 
-## Building App Platform Operator
+## Building App Platform Operator <a id="building_app_platform_operator"></a>
 ```
 $ git clone git@gitlab.eng.vmware.com:core-build/wcp-appplatform-operator.git
 Cloning into 'wcp-appplatform-operator'...
@@ -369,19 +381,19 @@ go build -o bin/manager gitlab.eng.vmware.com/core-build/wcp-appplatform-operato
 $ time make generate manager docker-build IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/appplatform-operator:shreesha21-may-6
 ```
 
-### Building VC:
+### Building VC:<a id="build_vc"></a>
 ```
 gobuild sandbox queue vcenter-all --accept-defaults --buildtype release --branch vc-7.0.0.10100-psp --changeset=7998451 --component-builds=cayman_stateless_photon=sb-35849406
 ```
 
-### Logging into Guest Cluster
+### Logging into Guest Cluster <a id="gc_login"></a>
 ```
 kubectl get secret -A | grep gc-e2e | grep kubeconfig
 kubectl -n test-gc-e2e-demo-ns get secret test-cluster-e2e-script-kubeconfig -o jsonpath='{.data.value}' | base64 -d > tkgc
 export KUBECONFIG=./tkgc
 ```
 
-### Enabling Sample Operator:
+### Enabling Sample Operator: <a id="enabling_sample_operator"></a>
 
 ```
 $ kubectl -n vmware-system-appplatform-operator-system get configmaps -oyaml
@@ -433,7 +445,7 @@ metadata:
   selfLink: ""
 ```
 
-## Building Sample Operator:
+## Building Sample Operator: <a id="building_sample_operator"></a>
 
 ### Pre Requisites: 
 * Ensure `vendor` directory should be present before running `make generate manager` command below
