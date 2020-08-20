@@ -10,7 +10,7 @@
 - [Building App Platform Operator](#building_app_platform_operator)
 - [Enabling Sample Operator](#enabling_sample_operator)
 - [Building Sample Operator](#building_sample_operator)
-- [Pruning old docker images] (#docker_prune)
+- [Pruning old docker images](#docker_prune)
 
 ### Logging into VC<a id="vc_login"></a>
 ```
