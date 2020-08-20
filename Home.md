@@ -10,6 +10,7 @@
 - [Building App Platform Operator](#building_app_platform_operator)
 - [Enabling Sample Operator](#enabling_sample_operator)
 - [Building Sample Operator](#building_sample_operator)
+- [Pruning old docker images] (#docker_prune)
 
 ### Logging into VC<a id="vc_login"></a>
 ```
@@ -458,3 +459,9 @@ metadata:
 3. cd `$HOME/go/src/gitlab.eng.vmware.com/wcp-sample-persistentservice/src/wcp-sample-persistentservice`
 4. `make generate manager`
 5. `make docker-build docker-push IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/rshreesha-sample-operator:<label>`
+
+## Pruning old docker images: <a id="docker_prune"></a>
+
+To prune all the docker images that are more than 1 month older:
+
+`docker images --no-trunc --format '{{.ID}} {{.CreatedSince}}' | grep ' months' | awk '{ print $1 }' | xargs docker rmi`
