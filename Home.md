@@ -21,7 +21,7 @@ password: vmware
 ```
 kubectl delete pod <PODNAME> --grace-period=0 --force --namespace <NAMESPACE>
 ```
--------------------------------------------------------------------------------
+
 ### Tainting <a id="taints"></a>
 ```
 k taint nodes k8s-node-0627 my-taint=test:NoSchedule
@@ -33,7 +33,7 @@ k taint nodes k8s-node-0627 my-taint=test:NoExecute
 k taint nodes k8s-node-0627 my-taint:NoSchedule-
 k taint nodes k8s-node-0627 my-taint:NoExecute-
 ```
--------------------------------------------------------------------------------
+
 ## Building File-share Testbed <a id="building_file_share_testbed"></a>
 ```
 -bash-4.1$ ./deploy-cns-fs.sh  --vcvaBuild ob-15799290 --esxBuild ob-15799291
