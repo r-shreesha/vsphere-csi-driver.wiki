@@ -11,6 +11,7 @@
 - [Enabling Sample Operator](#enabling_sample_operator)
 - [Building Sample Operator](#building_sample_operator)
 - [Pruning old docker images](#docker_prune)
+- [Development in VC(WCPSVC)](#wcpsvc)
 
 ### Logging into VC<a id="vc_login"></a>
 ```
@@ -465,3 +466,15 @@ metadata:
 To prune all the docker images that are more than 1 month older:
 
 `docker images --no-trunc --format '{{.ID}} {{.CreatedSince}}' | grep ' months' | awk '{ print $1 }' | xargs docker rmi`
+
+## Development in VC(WCPSVC: <a id="wcpsvc"></a>
+
+1. p4 edit <filename>
+2. Make the changes
+3. p4 change => Creates a p4 changelist <XYZ>
+4. Compile by going to `bora` directory in DBC and run `make PRODUCT=wcp package DBC_ENV=1`
+5. https://wcp.svc.eng.vmware.com/view/Development/job/dev-build-wcpsvc/
+6. p4 shelve -fc <XYZ>
+7. Trigger a build in https://wcp.svc.eng.vmware.com/job/dev-integrate-wcp/ pipeline by specifying <XYZ> in `SHELVED_CLN` parameter
+
+For `wcp-agent` related changes, refer https://confluence.eng.vmware.com/pages/viewpage.action?pageId=397117320
