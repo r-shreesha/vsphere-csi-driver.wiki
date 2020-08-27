@@ -467,7 +467,7 @@ To prune all the docker images that are more than 1 month older:
 
 `docker images --no-trunc --format '{{.ID}} {{.CreatedSince}}' | grep ' months' | awk '{ print $1 }' | xargs docker rmi`
 
-## Development in VC(WCPSVC: <a id="wcpsvc"></a>
+## Development in VC(WCPSVC): <a id="wcpsvc"></a>
 
 1. `p4 edit <filename>`
 2. Make the changes
