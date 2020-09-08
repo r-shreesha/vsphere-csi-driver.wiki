@@ -472,9 +472,23 @@ To prune all the docker images that are more than 1 month older:
 1. `p4 edit <filename>`
 2. Make the changes
 3. `p4 change` => Creates a p4 changelist, say **_xyz_**
-4. Compile by going to `bora` directory in DBC and run `make PRODUCT=wcp package DBC_ENV=1`
-5. https://wcp.svc.eng.vmware.com/view/Development/job/dev-build-wcpsvc/
-6. p4 shelve -fc **_xyz_**
-7. Trigger a build in https://wcp.svc.eng.vmware.com/job/dev-integrate-wcp/ pipeline by specifying **_xyz_** in `SHELVED_CLN` parameter
+
+**Compiling:**
+Go to `bora` directory in DBC and run `make PRODUCT=wcp package DBC_ENV=1`
+or
+Trigger a job at https://wcp.svc.eng.vmware.com/view/Development/job/dev-build-wcpsvc/
+
+**Testing:**
+1. p4 shelve -fc **_xyz_**
+2. Trigger a build in https://wcp.svc.eng.vmware.com/job/dev-integrate-wcp/ pipeline by specifying **_xyz_** in `SHELVED_CLN` parameter
+
+If the pipeline doesn't take the `SHELVED_CLN` parameter, use the following approach:
+
+```
+gobuild sandbox queue wcp --branch=main --changeset=abc --buildtype=beta --accept-defaults
+=> sb-xyz
+gobuild sandbox queue vcenter-all --branch=main --no-changeset --buildtype=beta --accept-defaults --component-build=wcp=sb-xyz
+=> sb-pqr
+```
 
 For `wcp-agent` related changes, refer https://confluence.eng.vmware.com/pages/viewpage.action?pageId=397117320
