@@ -494,5 +494,14 @@ gobuild sandbox queue wcp --branch=main --changeset=abc --buildtype=beta --accep
 gobuild sandbox queue vcenter-all --branch=main --no-changeset --buildtype=beta --accept-defaults --component-build=wcp=sb-xyz
 => sb-pqr
 ```
+For unit-test, refer [here](https://confluence.eng.vmware.com/display/WCP/Build+and+Run+Unit+Tests+for+WCP+Service+on+DBC#BuildandRunUnitTestsforWCPServiceonDBC-Buildrpmpackagetousewithload-wcp,test-wcp,etc.)
+
+wcpsvc unit-test:
+```
+run make PRODUCT=wcp wcpsvc-build DBC_ENV=1 
+vmon-cli stop wcp
+scp the binary over to the /usr/lib/vmware-wcp/ location on VC 
+vmon-cli -r wcp
+```
 
 For `wcp-agent` related changes, refer https://confluence.eng.vmware.com/pages/viewpage.action?pageId=397117320
