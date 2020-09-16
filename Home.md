@@ -496,7 +496,7 @@ gobuild sandbox queue vcenter-all --branch=main --no-changeset --buildtype=beta 
 ```
 For unit-test, refer [here](https://confluence.eng.vmware.com/display/WCP/Build+and+Run+Unit+Tests+for+WCP+Service+on+DBC#BuildandRunUnitTestsforWCPServiceonDBC-Buildrpmpackagetousewithload-wcp,test-wcp,etc.)
 
-wcpsvc unit-test:
+### Unit testing `wcpsvc` change:
 ```
 run make PRODUCT=wcp wcpsvc-build DBC_ENV=1 
 vmon-cli --stop wcp
