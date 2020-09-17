@@ -178,8 +178,9 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
 # Building External Provisioner:<a id="building_external_provisioner"></a>
 
-```
+## Compiling
 
+```
 $ docker run -v `pwd`:/go/src/github.com/kubernetes-csi/external-provisioner -w /go/src/github.com/kubernetes-csi/external-provisioner -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64 golang:1.11 sh -c 'go build -ldflags '\''-X main.version=v1.0.1_vmware.1-2-g84a1f31 -extldflags "-static" -w -s'\'' -o bin/csi-provisioner ./cmd/csi-provisioner'
 
 
@@ -188,40 +189,14 @@ total 64640
 drwxr-xr-x  29 rshreesha  staff       928 Mar 25 12:20 ..
 drwxr-xr-x   3 rshreesha  staff        96 Mar 25 12:37 .
 -rwxr-xr-x   1 rshreesha  staff  33094112 Mar 25 12:37 csi-provisioner
+```
+
+## Building
 
 
-$ docker build -t shreesha21/prov:1d14ceb .
-Sending build context to Docker daemon  157.1MB
-Step 1/5 : FROM gcr.io/distroless/static:latest
-latest: Pulling from distroless/static
-9ff2acc3204b: Pull complete
-Digest: sha256:c6d5981545ce1406d33e61434c61e9452dad93ecd8397c41e89036ef977a88f4
-Status: Downloaded newer image for gcr.io/distroless/static:latest
- ---> e4d2a899b1bf
-Step 2/5 : LABEL maintainers="Kubernetes Authors"
- ---> Running in 298d4f3030c9
-Removing intermediate container 298d4f3030c9
- ---> c245a15f1799
-Step 3/5 : LABEL description="CSI External Provisioner"
- ---> Running in 5ef2283b6e5b
-Removing intermediate container 5ef2283b6e5b
- ---> 5b708bf41336
-Step 4/5 : COPY ./bin/csi-provisioner csi-provisioner
- ---> 5c7d3b71c8be
-Step 5/5 : ENTRYPOINT ["/csi-provisioner"]
- ---> Running in c8843d90f98f
-Removing intermediate container c8843d90f98f
- ---> 3992a8a5a043
-Successfully built 3992a8a5a043
-Successfully tagged shreesha21/prov:1d14ceb
-
-
-$ docker push shreesha21/prov:1d14ceb
-The push refers to repository [docker.io/shreesha21/prov]
-3951290a3218: Pushed
-0d1435bd79e4: Pushed
-1d14ceb: digest: sha256:0fff39edc05ee836505253b4793a02eee1d4630395cd33cd8a808ce85806c6cf size: 738
-
+```
+docker build -t <artifactory-repo/image-name:tag-name> .
+docker push <artifactory-repo/image-name:tag-name>
 ```
 
 ## Reverting multiple contiguous git commits into a single commit <a id="reverting_git_commits"></a>
