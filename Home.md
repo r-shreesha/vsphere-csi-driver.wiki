@@ -178,7 +178,7 @@ export PATH=/build/toolchain/lin64/python-2.7.9-openssl1.0.1t/bin:${PATH}
 
 # Building External Provisioner:<a id="building_external_provisioner"></a>
 
-## Compiling
+### Compiling
 
 ```
 $ docker run -v `pwd`:/go/src/github.com/kubernetes-csi/external-provisioner -w /go/src/github.com/kubernetes-csi/external-provisioner -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64 golang:1.11 sh -c 'go build -ldflags '\''-X main.version=v1.0.1_vmware.1-2-g84a1f31 -extldflags "-static" -w -s'\'' -o bin/csi-provisioner ./cmd/csi-provisioner'
@@ -191,7 +191,7 @@ drwxr-xr-x   3 rshreesha  staff        96 Mar 25 12:37 .
 -rwxr-xr-x   1 rshreesha  staff  33094112 Mar 25 12:37 csi-provisioner
 ```
 
-## Building
+### Building
 
 
 ```
@@ -199,14 +199,14 @@ docker build -t <artifactory-repo/image-name:tag-name> .
 docker push <artifactory-repo/image-name:tag-name>
 ```
 
-## Reverting multiple contiguous git commits into a single commit <a id="reverting_git_commits"></a>
+# Reverting multiple contiguous git commits into a single commit <a id="reverting_git_commits"></a>
 The following example shows to undo top 4 commits in the local repository:
 ```
 git revert --no-commit HEAD~4..HEAD
 ```
 For Reverting random commits, refer https://www.youtube.com/watch?v=uVj9ut7mJgs
 
-## Building App Platform Operator <a id="building_app_platform_operator"></a>
+# Building App Platform Operator <a id="building_app_platform_operator"></a>
 ```
 $ git clone git@gitlab.eng.vmware.com:core-build/wcp-appplatform-operator.git
 Cloning into 'wcp-appplatform-operator'...
@@ -358,19 +358,19 @@ go build -o bin/manager gitlab.eng.vmware.com/core-build/wcp-appplatform-operato
 $ time make generate manager docker-build IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/appplatform-operator:shreesha21-may-6
 ```
 
-### Building VC:<a id="build_vc"></a>
+# Building VC:<a id="build_vc"></a>
 ```
 gobuild sandbox queue vcenter-all --accept-defaults --buildtype release --branch vc-7.0.0.10100-psp --changeset=7998451 --component-builds=cayman_stateless_photon=sb-35849406
 ```
 
-### Logging into Guest Cluster <a id="gc_login"></a>
+# Logging into Guest Cluster <a id="gc_login"></a>
 ```
 kubectl get secret -A | grep gc-e2e | grep kubeconfig
 kubectl -n test-gc-e2e-demo-ns get secret test-cluster-e2e-script-kubeconfig -o jsonpath='{.data.value}' | base64 -d > tkgc
 export KUBECONFIG=./tkgc
 ```
 
-### Enabling Sample Operator: <a id="enabling_sample_operator"></a>
+# Enabling Sample Operator: <a id="enabling_sample_operator"></a>
 
 ```
 $ kubectl -n vmware-system-appplatform-operator-system get configmaps -oyaml
@@ -393,7 +393,7 @@ metadata:
   selfLink: ""
 ```
 
-Label this configmap as:
+Label this config-map as:
 
 `$ kubectl -n vmware-system-appplatform-operator-system label configmap/psp-config appplatform.vmware.com/config=runtime-config`
 
