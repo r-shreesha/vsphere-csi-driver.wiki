@@ -314,7 +314,7 @@ on these projects, if they happen to be transitive dependencies.
 (71/72) Wrote golang.org/x/xerrors@master
 (72/72) Wrote k8s.io/api (from git@gitlab.eng.vmware.com:core-build/mirrors_github_kubernetes_api.git)@d3c87f2f52e31c74a4ccb065b706b688f4e6341d
 
-// Go to build-web, search for `wcp-agent` in Products and search. Pick the first successful `Release` build and in the Components tab, 
+// Go to build-web, search for `wcp-agent` in Products and search. Pick the first successful `Release` build and in the `Deliverables` tab, 
 // copy the link to authproxy.tar.gz
 
 $ wget http://build-squid.eng.vmware.com/build/mts/release/bora-16163398/publish/VMware-wcp-authproxy-0.0.1-16163398.tar.gz
