@@ -485,13 +485,18 @@ For `wcp-agent` related changes, refer https://confluence.eng.vmware.com/pages/v
 
 ## Updating Sample Recommended Image in Artifactory <a id="update_sample"></a>
 
-* Download recommended-image: 
+* Download recommended-image:
+
 `docker pull sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image`
 
-* Copy recommended-image to recommended-image-backup: 
+* Copy recommended-image to recommended-image-backup:
+
 `docker image tag sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image-backup`
 
-* `docker push sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image-backup`
+* Push docker image to artifactory:
 
-* Make, tag and push to recommended-image: 
+`docker push sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image-backup`
+
+* Make, tag and push to recommended-image:
+
 `make generate manager docker-build docker-push IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image`
