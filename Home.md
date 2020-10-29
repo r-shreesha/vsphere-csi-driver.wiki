@@ -9,6 +9,7 @@
 - [Building External Provisioner](#building_external_provisioner)
 - [Building App Platform Operator](#building_app_platform_operator)
 - [Enabling Sample Operator](#enabling_sample_operator)
+- [Update Sample Image](#update_sample)
 - [Building Sample Operator](#building_sample_operator)
 - [Pruning old docker images](#docker_prune)
 - [Development in VC(WCPSVC)](#wcpsvc)
@@ -480,3 +481,17 @@ vmon-cli --start wcp
 ```
 
 For `wcp-agent` related changes, refer https://confluence.eng.vmware.com/pages/viewpage.action?pageId=397117320
+
+
+## Updating Sample Recommended Image in Artifactory <a id="update_sample"></a>
+
+* Download recommended-image: 
+`docker pull sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image`
+
+* Copy recommended-image to recommended-image-backup: 
+`docker image tag sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image-backup`
+
+* `docker push sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image-backup`
+
+* Make, tag and push to recommended-image: 
+`make generate manager docker-build docker-push IMG=sabu-persistence-service-docker-local.artifactory.eng.vmware.com/sample-operator:recommended-image`
