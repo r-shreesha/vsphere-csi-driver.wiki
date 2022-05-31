@@ -12,6 +12,7 @@
 - [Update Sample Image](#update_sample)
 - [Building Sample Operator](#building_sample_operator)
 - [Pruning old docker images](#docker_prune)
+- [Building WCPSVC](#build_wcpsvc)
 - [Development in VC(WCPSVC)](#wcpsvc)
 
 ### Logging into VC<a id="vc_login"></a>
@@ -442,6 +443,15 @@ metadata:
 To prune all the docker images that are more than 1 month older:
 
 `docker images --no-trunc --format '{{.ID}} {{.CreatedSince}}' | grep ' months' | awk '{ print $1 }' | xargs docker rmi`
+
+## Building WCPSVC <a id="build_wcpsvc"></a>
+
+On the bora directory, run the following commands:
+```
+p4 sync
+make PRODUCT=wcp wcpsvc-clean DBC_ENV=1
+make PRODUCT=wcp wcpsvc-package DBC_ENV=1
+```
 
 ## Development in VC(WCPSVC): <a id="wcpsvc"></a>
 
